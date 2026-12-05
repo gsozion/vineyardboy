@@ -33,7 +33,23 @@ $("#c-close").onclick = () => dlg.close(); $("#c-prev").onclick = () => open(idx
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 render();
 
-// Testimonials: public only when approved:true. Add ?preview to the address to see drafts privately.
-(() => { const T = typeof TESTIMONIALS !== "undefined" ? TESTIMONIALS : [], pv = location.search.includes("preview"), l = T.filter(t => t.approved || pv); if (!l.length) return;
-  $("#testimonials").hidden = false; $("#t-note").hidden = !(pv && T.some(t => !t.approved));
-  $(".tgrid").innerHTML = l.map(t => `<figure class="tcard glass reveal"><blockquote>${esc(t.quote)}</blockquote><figcaption>${t.name ? esc(t.name) + (t.role ? `<span>${esc(t.role)}, ${esc(t.brand)}</span>` : `<span>${esc(t.brand)}</span>`) : esc(t.brand)}</figcaption></figure>`).join(""); watch(); })();
+
+// Testimonials: visible to everyone.
+(() => {
+  const T = typeof TESTIMONIALS !== "undefined" ? TESTIMONIALS : [];
+  const l = T;
+
+  if (!l.length) return;
+
+  $("#testimonials").hidden = false;
+  $("#t-note").hidden = true;
+
+  $(".tgrid").innerHTML = l.map(t =>
+    `<figure class="tcard glass reveal">
+      <blockquote>${esc(t.quote)}</blockquote>
+      <figcaption>${t.name ? esc(t.name) + (t.role ? `<span>${esc(t.role)}, ${esc(t.brand)}</span>` : `<span>${esc(t.brand)}</span>`) : esc(t.brand)}</figcaption>
+    </figure>`
+  ).join("");
+
+  watch();
+})();
