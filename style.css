@@ -56,3 +56,8 @@ dialog{border:0;background:transparent;color:var(--fg);width:min(1300px,96vw);ma
 @media(max-width:760px){#burger{display:block}#menu{display:none;position:absolute;top:calc(100% + .5rem);left:0;right:0;flex-direction:column;gap:0;padding:.8rem 1.2rem;border-radius:var(--r);background:var(--glass);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 #menu.open{display:flex}#menu a{padding:.8rem 0;font:800 1.4rem "Bricolage Grotesque",sans-serif}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.2rem}#t-note{margin-bottom:1.5rem;padding:1rem 1.4rem}
+.tcard{border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:1rem;transition:transform .3s}.tcard:hover{transform:translateY(-6px)}
+.tcard blockquote{font:400 1rem/1.65 Inter,sans-serif;border:0;padding:0;margin:0}.tcard blockquote::before{content:"“";display:block;font:800 3rem/1 "Bricolage Grotesque",sans-serif;background:var(--accent);color:#111;width:fit-content;padding:0 .4rem;border-radius:6px;margin-bottom:.6rem}
+.tcard figcaption{margin-top:auto;font-weight:500}.tcard figcaption span{display:block;font-weight:400;font-size:.85rem;color:var(--mute)}
